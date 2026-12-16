@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local runtime state (never commit: it is per-company and per-tick)
+run/
+*.local.json
+.env
+.envrc
+
+# OS noise
+.DS_Store
+
+# Operator-local experiments and raw access reports
+runner/config.json
+runner/reports/
+model/state/predictions.jsonl

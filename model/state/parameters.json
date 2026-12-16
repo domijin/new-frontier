@@ -1,0 +1,710 @@
+{
+  "parameters": [
+    {
+      "description": "How much simulated time passes in one tick.",
+      "name": "time.sim_hours_per_tick",
+      "provenance": {
+        "citation": "/v1/event",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/event -> sim_hours_per_tick",
+        "notes": "How much simulated time passes in one tick.",
+        "observation_id": "obs-000001",
+        "observed_at": "2026-12-16T16:10:48.228562Z"
+      },
+      "unit": "simulated hours per tick",
+      "value": 8.64
+    },
+    {
+      "description": "The server's own statement of its wall-clock tick period.",
+      "name": "time.tick_ms",
+      "provenance": {
+        "citation": "/v1/health",
+        "confidence": 1.0,
+        "kind": "contract_doc",
+        "method": "GET /v1/health -> tick_ms",
+        "notes": "The server's own statement of its wall-clock tick period.",
+        "observation_id": "obs-000002",
+        "observed_at": "2026-12-16T16:10:48.315794Z"
+      },
+      "unit": "milliseconds",
+      "value": 5000
+    },
+    {
+      "description": "The length of a standard match.",
+      "name": "time.match_ticks",
+      "provenance": {
+        "citation": "/v1/health",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/health -> default_match_ticks",
+        "notes": "The length of a standard match.",
+        "observation_id": "obs-000003",
+        "observed_at": "2026-12-16T16:10:48.315947Z"
+      },
+      "unit": "ticks",
+      "value": 10080
+    },
+    {
+      "description": "How long a WebSocket ticket stays valid.",
+      "name": "time.ws_ticket_ttl_s",
+      "provenance": {
+        "citation": "/docs/protocol",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/protocol -> the ws-ticket row of the endpoint table",
+        "notes": "How long a WebSocket ticket stays valid.",
+        "observation_id": "obs-000004",
+        "observed_at": "2026-12-16T16:10:48.436096Z"
+      },
+      "unit": "seconds",
+      "value": 60.0
+    },
+    {
+      "description": "The published HTTP backoff schedule.",
+      "name": "time.http_retry_schedule_s",
+      "provenance": {
+        "citation": "/docs/protocol",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/protocol -> the retry guidance in section 2",
+        "notes": "The published HTTP backoff schedule.",
+        "observation_id": "obs-000005",
+        "observed_at": "2026-12-16T16:10:48.436221Z"
+      },
+      "unit": "seconds",
+      "value": "0.35s -> 0.8s -> 1.6s"
+    },
+    {
+      "description": "The published WebSocket reconnect schedule.",
+      "name": "time.ws_reconnect_schedule_s",
+      "provenance": {
+        "citation": "/docs/protocol",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/protocol -> the reconnect guidance in section 4.1",
+        "notes": "The published WebSocket reconnect schedule.",
+        "observation_id": "obs-000006",
+        "observed_at": "2026-12-16T16:10:48.436282Z"
+      },
+      "unit": "seconds",
+      "value": "0.5s -> 1s -> 2s -> 5s"
+    },
+    {
+      "description": "The retention window the wire-protocol ICD states. The machine-readable schema reports 32 for the same window; the agent keeps the smaller value because the hello frame is authoritative at runtime and a wrong assumption here loses data, while a conservative one only costs a few extra backfills.",
+      "name": "time.retention_window_ticks",
+      "provenance": {
+        "citation": "/docs/protocol",
+        "confidence": 0.8,
+        "kind": "contract_doc",
+        "method": "GET /docs/protocol -> the retention window stated in the header",
+        "notes": "The retention window the wire-protocol ICD states. The machine-readable schema reports 32 for the same window; the agent keeps the smaller value because the hello frame is authoritative at runtime and a wrong assumption here loses data, while a conservative one only costs a few extra backfills.",
+        "observation_id": "obs-000007",
+        "observed_at": "2026-12-16T16:10:48.436331Z"
+      },
+      "unit": "ticks",
+      "value": 16.0
+    },
+    {
+      "description": "The machine-readable cap on one action batch. The prose reference claims 256; the machine-readable spec says 64, and the agent uses the smaller value until a probe settles which the server enforces.",
+      "name": "cap.actions_per_batch",
+      "provenance": {
+        "citation": "/v1/openapi.json",
+        "confidence": 0.95,
+        "kind": "contract_doc",
+        "method": "GET /v1/openapi.json -> components.schemas.ActionBatchRequest.properties.actions.maxItems",
+        "notes": "The machine-readable cap on one action batch. The prose reference claims 256; the machine-readable spec says 64, and the agent uses the smaller value until a probe settles which the server enforces.",
+        "observation_id": "obs-000009",
+        "observed_at": "2026-12-16T16:10:48.668412Z"
+      },
+      "unit": "actions",
+      "value": 64
+    },
+    {
+      "description": "How many actions may be queued for one tick.",
+      "name": "cap.actions_per_tick",
+      "provenance": {
+        "citation": "/v1/openapi.json",
+        "confidence": 0.8,
+        "kind": "contract_doc",
+        "method": "GET /v1/openapi.json -> components.schemas.ActionBatchRequest.properties.actions.maxItems (the queue depth is the same bound)",
+        "notes": "How many actions may be queued for one tick.",
+        "observation_id": "obs-000010",
+        "observed_at": "2026-12-16T16:10:48.669623Z"
+      },
+      "unit": "actions per tick",
+      "value": 64
+    },
+    {
+      "description": "The largest single spot trade.",
+      "name": "cap.spot_trade_tonnes",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "The largest single spot trade.",
+        "observation_id": "obs-000011",
+        "observed_at": "2026-12-16T16:10:48.736258Z"
+      },
+      "unit": "tonnes",
+      "value": 500.0
+    },
+    {
+      "description": "How many surface launches a company may make in one tick.",
+      "name": "cap.launches_per_tick",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many surface launches a company may make in one tick.",
+        "observation_id": "obs-000012",
+        "observed_at": "2026-12-16T16:10:48.736427Z"
+      },
+      "unit": "launches per tick",
+      "value": 4.0
+    },
+    {
+      "description": "How many P2P limit orders may rest at once.",
+      "name": "cap.resting_market_orders",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many P2P limit orders may rest at once.",
+        "observation_id": "obs-000013",
+        "observed_at": "2026-12-16T16:10:48.736612Z"
+      },
+      "unit": "orders",
+      "value": 128.0
+    },
+    {
+      "description": "How many assemblies a company may own.",
+      "name": "cap.assemblies",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many assemblies a company may own.",
+        "observation_id": "obs-000014",
+        "observed_at": "2026-12-16T16:10:48.736788Z"
+      },
+      "unit": "assemblies",
+      "value": 2048.0
+    },
+    {
+      "description": "How many stowed payload kits a company may hold.",
+      "name": "cap.kits",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many stowed payload kits a company may hold.",
+        "observation_id": "obs-000015",
+        "observed_at": "2026-12-16T16:10:48.736952Z"
+      },
+      "unit": "kits",
+      "value": 512.0
+    },
+    {
+      "description": "How many blueprints a company may hold.",
+      "name": "cap.blueprints",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many blueprints a company may hold.",
+        "observation_id": "obs-000016",
+        "observed_at": "2026-12-16T16:10:48.737066Z"
+      },
+      "unit": "blueprints",
+      "value": 256.0
+    },
+    {
+      "description": "How many flight-software programs a company may upload.",
+      "name": "cap.flight_programs",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many flight-software programs a company may upload.",
+        "observation_id": "obs-000017",
+        "observed_at": "2026-12-16T16:10:48.737121Z"
+      },
+      "unit": "programs",
+      "value": 128.0
+    },
+    {
+      "description": "How many site-autonomy programs a company may upload.",
+      "name": "cap.site_programs",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many site-autonomy programs a company may upload.",
+        "observation_id": "obs-000018",
+        "observed_at": "2026-12-16T16:10:48.737172Z"
+      },
+      "unit": "programs",
+      "value": 128.0
+    },
+    {
+      "description": "How many WebSockets a company may hold open.",
+      "name": "cap.websockets",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many WebSockets a company may hold open.",
+        "observation_id": "obs-000019",
+        "observed_at": "2026-12-16T16:10:48.737229Z"
+      },
+      "unit": "sockets",
+      "value": 32.0
+    },
+    {
+      "description": "How many P2P service listings a company may publish.",
+      "name": "cap.p2p_listings",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many P2P service listings a company may publish.",
+        "observation_id": "obs-000020",
+        "observed_at": "2026-12-16T16:10:48.737272Z"
+      },
+      "unit": "listings",
+      "value": 24.0
+    },
+    {
+      "description": "How many open bilateral proposals a company may have.",
+      "name": "cap.p2p_proposals",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many open bilateral proposals a company may have.",
+        "observation_id": "obs-000021",
+        "observed_at": "2026-12-16T16:10:48.737318Z"
+      },
+      "unit": "proposals",
+      "value": 16.0
+    },
+    {
+      "description": "How many power subscriptions a company may hold.",
+      "name": "cap.power_subscriptions",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many power subscriptions a company may hold.",
+        "observation_id": "obs-000022",
+        "observed_at": "2026-12-16T16:10:48.737365Z"
+      },
+      "unit": "subscriptions",
+      "value": 16.0
+    },
+    {
+      "description": "How many standing logistics pipelines a company may keep.",
+      "name": "cap.logistics_pipelines",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the per-company caps table",
+        "notes": "How many standing logistics pipelines a company may keep.",
+        "observation_id": "obs-000023",
+        "observed_at": "2026-12-16T16:10:48.737430Z"
+      },
+      "unit": "pipelines",
+      "value": 128.0
+    },
+    {
+      "description": "The multiplier applied to active off-Earth infrastructure in NEV.",
+      "name": "scoring.active_infra_multiplier",
+      "provenance": {
+        "citation": "/docs/physics",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/physics -> the NEV formula",
+        "notes": "The multiplier applied to active off-Earth infrastructure in NEV.",
+        "observation_id": "obs-000026",
+        "observed_at": "2026-12-16T16:10:48.803422Z"
+      },
+      "unit": "multiplier",
+      "value": 1.1
+    },
+    {
+      "description": "The multiplier applied to wrecks in NEV.",
+      "name": "scoring.wreck_multiplier",
+      "provenance": {
+        "citation": "/docs/physics",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/physics -> the NEV formula",
+        "notes": "The multiplier applied to wrecks in NEV.",
+        "observation_id": "obs-000027",
+        "observed_at": "2026-12-16T16:10:48.803544Z"
+      },
+      "unit": "multiplier",
+      "value": 0.05
+    },
+    {
+      "description": "The health below which an assembly counts as a wreck.",
+      "name": "scoring.wreck_health_threshold",
+      "provenance": {
+        "citation": "/docs/physics",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/physics -> the NEV formula",
+        "notes": "The health below which an assembly counts as a wreck.",
+        "observation_id": "obs-000028",
+        "observed_at": "2026-12-16T16:10:48.803724Z"
+      },
+      "unit": "health fraction",
+      "value": 0.05
+    },
+    {
+      "description": "The cash a company starts with.",
+      "name": "company.starting_cash",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.starting_cash",
+        "notes": "The cash a company starts with.",
+        "observation_id": "obs-000032",
+        "observed_at": "2026-12-16T16:10:48.873993Z"
+      },
+      "unit": "USD",
+      "value": 4000000.0
+    },
+    {
+      "description": "The base credit line available to a company.",
+      "name": "company.max_credit_line",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.max_credit_line",
+        "notes": "The base credit line available to a company.",
+        "observation_id": "obs-000033",
+        "observed_at": "2026-12-16T16:10:48.874125Z"
+      },
+      "unit": "USD",
+      "value": 1000000.0
+    },
+    {
+      "description": "Interest charged on drawn credit each tick.",
+      "name": "company.credit_interest_per_tick",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.credit_interest_per_tick",
+        "notes": "Interest charged on drawn credit each tick.",
+        "observation_id": "obs-000034",
+        "observed_at": "2026-12-16T16:10:48.874306Z"
+      },
+      "unit": "fraction per tick",
+      "value": 0.00015
+    },
+    {
+      "description": "What one metered flight qualification run costs.",
+      "name": "company.hitl_flight_fee_usd",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.hitl_flight_fee_usd",
+        "notes": "What one metered flight qualification run costs.",
+        "observation_id": "obs-000035",
+        "observed_at": "2026-12-16T16:10:48.874374Z"
+      },
+      "unit": "USD per run",
+      "value": 2000.0
+    },
+    {
+      "description": "What one metered autonomy qualification run costs.",
+      "name": "company.hitl_autonomy_fee_usd",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.hitl_autonomy_fee_usd",
+        "notes": "What one metered autonomy qualification run costs.",
+        "observation_id": "obs-000036",
+        "observed_at": "2026-12-16T16:10:48.874422Z"
+      },
+      "unit": "USD per run",
+      "value": 750.0
+    },
+    {
+      "description": "How many metered qualification runs fit in ten ticks.",
+      "name": "company.hitl_max_runs_per_10_ticks",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.hitl_max_runs_per_10_ticks",
+        "notes": "How many metered qualification runs fit in ten ticks.",
+        "observation_id": "obs-000037",
+        "observed_at": "2026-12-16T16:10:48.874464Z"
+      },
+      "unit": "runs",
+      "value": 16
+    },
+    {
+      "description": "How many qualification runs may run at once.",
+      "name": "company.hitl_team_concurrency",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.hitl_team_concurrency",
+        "notes": "How many qualification runs may run at once.",
+        "observation_id": "obs-000038",
+        "observed_at": "2026-12-16T16:10:48.874525Z"
+      },
+      "unit": "concurrent runs",
+      "value": 2
+    },
+    {
+      "description": "How many free cold-recovery polls fit in the DSN window.",
+      "name": "company.dsn_free_full_polls_per_window",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.dsn_free_full_polls_per_window",
+        "notes": "How many free cold-recovery polls fit in the DSN window.",
+        "observation_id": "obs-000039",
+        "observed_at": "2026-12-16T16:10:48.874564Z"
+      },
+      "unit": "polls",
+      "value": 2
+    },
+    {
+      "description": "The DSN metering window.",
+      "name": "company.dsn_window_ticks",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.dsn_window_ticks",
+        "notes": "The DSN metering window.",
+        "observation_id": "obs-000040",
+        "observed_at": "2026-12-16T16:10:48.874608Z"
+      },
+      "unit": "ticks",
+      "value": 8
+    },
+    {
+      "description": "The credit ceiling once the company has reached orbit.",
+      "name": "company.credit_line_post_orbit",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the draw_credit row",
+        "notes": "The credit ceiling once the company has reached orbit.",
+        "observation_id": "obs-000024",
+        "observed_at": "2026-12-16T16:10:48.737495Z"
+      },
+      "unit": "USD",
+      "value": 2500000.0
+    },
+    {
+      "description": "The fee charged when credit is drawn.",
+      "name": "company.credit_origination_fee",
+      "provenance": {
+        "citation": "/docs/actions",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/actions -> the draw_credit row",
+        "notes": "The fee charged when credit is drawn.",
+        "observation_id": "obs-000025",
+        "observed_at": "2026-12-16T16:10:48.737560Z"
+      },
+      "unit": "fraction",
+      "value": 0.02
+    },
+    {
+      "description": "The spread between the bid and the ask in the spot market.",
+      "name": "market.bid_ask_spread",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.market.bid_ask_spread",
+        "notes": "The spread between the bid and the ask in the spot market.",
+        "observation_id": "obs-000041",
+        "observed_at": "2026-12-16T16:10:48.874648Z"
+      },
+      "unit": "fraction",
+      "value": 0.14
+    },
+    {
+      "description": "The AMM impact coefficient for chemical propellants.",
+      "name": "market.impact_k_chemicals",
+      "provenance": {
+        "citation": "/docs/physics",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/physics -> the terrestrial spot market paragraph",
+        "notes": "The AMM impact coefficient for chemical propellants.",
+        "observation_id": "obs-000029",
+        "observed_at": "2026-12-16T16:10:48.803780Z"
+      },
+      "unit": "fraction per tonne",
+      "value": 0.00026
+    },
+    {
+      "description": "The AMM impact coefficient for xenon, metals and parts.",
+      "name": "market.impact_k_metals",
+      "provenance": {
+        "citation": "/docs/physics",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/physics -> the terrestrial spot market paragraph",
+        "notes": "The AMM impact coefficient for xenon, metals and parts.",
+        "observation_id": "obs-000030",
+        "observed_at": "2026-12-16T16:10:48.803859Z"
+      },
+      "unit": "fraction per tonne",
+      "value": 0.0052
+    },
+    {
+      "description": "The fee taken on each P2P orderbook clearing.",
+      "name": "market.clearing_fee_bps",
+      "provenance": {
+        "citation": "/v1/market/macro",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/market/macro -> clearing_fee_bps",
+        "notes": "The fee taken on each P2P orderbook clearing.",
+        "observation_id": "obs-000043",
+        "observed_at": "2026-12-16T16:10:48.994977Z"
+      },
+      "unit": "basis points",
+      "value": 50
+    },
+    {
+      "description": "How often the P2P orderbook clears.",
+      "name": "market.batch_clearing_interval_ticks",
+      "provenance": {
+        "citation": "/v1/market/macro",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/market/macro -> batch_clearing_interval_ticks",
+        "notes": "How often the P2P orderbook clears.",
+        "observation_id": "obs-000044",
+        "observed_at": "2026-12-16T16:10:48.995127Z"
+      },
+      "unit": "ticks",
+      "value": 1
+    },
+    {
+      "description": "The markup applied to goods imported from Earth.",
+      "name": "market.earth_import_markup",
+      "provenance": {
+        "citation": "/v1/catalog",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/catalog -> economy.company.earth_import_markup",
+        "notes": "The markup applied to goods imported from Earth.",
+        "observation_id": "obs-000042",
+        "observed_at": "2026-12-16T16:10:48.874687Z"
+      },
+      "unit": "multiplier",
+      "value": 1.25
+    },
+    {
+      "description": "How fast the export price falls as world supply rises.",
+      "name": "macro.demand_saturation",
+      "provenance": {
+        "citation": "/docs/physics",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /docs/physics -> the export demand curves",
+        "notes": "How fast the export price falls as world supply rises.",
+        "observation_id": "obs-000031",
+        "observed_at": "2026-12-16T16:10:48.803905Z"
+      },
+      "unit": "fraction",
+      "value": 0.65
+    },
+    {
+      "description": "The base price of beamed energy.",
+      "name": "macro.base_price_beamed_energy",
+      "provenance": {
+        "citation": "/v1/market/macro",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/market/macro -> macro_economy.sectors.beamed_energy.base_price_usd",
+        "notes": "The base price of beamed energy.",
+        "observation_id": "obs-000045",
+        "observed_at": "2026-12-16T16:10:48.995220Z"
+      },
+      "unit": "USD per MWh",
+      "value": 480.0
+    },
+    {
+      "description": "The base price of orbital compute.",
+      "name": "macro.base_price_orbital_compute",
+      "provenance": {
+        "citation": "/v1/market/macro",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/market/macro -> macro_economy.sectors.orbital_compute.base_price_usd",
+        "notes": "The base price of orbital compute.",
+        "observation_id": "obs-000046",
+        "observed_at": "2026-12-16T16:10:48.995267Z"
+      },
+      "unit": "USD per PFLOP-tick",
+      "value": 620.0
+    },
+    {
+      "description": "The base price of zero-g manufacturing.",
+      "name": "macro.base_price_zero_g_manufacturing",
+      "provenance": {
+        "citation": "/v1/market/macro",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/market/macro -> macro_economy.sectors.zero_g_manufacturing.base_price_usd",
+        "notes": "The base price of zero-g manufacturing.",
+        "observation_id": "obs-000047",
+        "observed_at": "2026-12-16T16:10:48.995314Z"
+      },
+      "unit": "USD per tonne",
+      "value": 175000.0
+    },
+    {
+      "description": "The base price of rare metals.",
+      "name": "macro.base_price_rare_metals",
+      "provenance": {
+        "citation": "/v1/market/macro",
+        "confidence": 0.9,
+        "kind": "contract_doc",
+        "method": "GET /v1/market/macro -> macro_economy.sectors.rare_metals.base_price_usd",
+        "notes": "The base price of rare metals.",
+        "observation_id": "obs-000048",
+        "observed_at": "2026-12-16T16:10:48.995362Z"
+      },
+      "unit": "USD per tonne",
+      "value": 105000.0
+    }
+  ],
+  "version": 1
+}

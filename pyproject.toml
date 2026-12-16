@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "new-frontier"
+version = "0.1.0"
+description = "A black-box Space Race agent that learns the game by trial and error against the published API."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "new-frontier contributors" }]
+keywords = ["space-race", "agent", "black-box", "simulation"]
+dependencies = [
+  "httpx>=0.27",
+  "websockets>=12",
+  "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.6"]
+
+[project.scripts]
+nf-probe = "probe.cli:main"
+nf-agent = "agent.cli:main"
+
+[tool.setuptools]
+packages = ["client", "probe", "model", "strategy", "agent", "isolation"]
+
+[tool.setuptools.package-data]
+client = ["py.typed"]
+model = ["state/*.json"]
+isolation = ["denylist.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

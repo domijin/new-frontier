@@ -1,0 +1,4 @@
+{
+  "_comment": "The participant CI checks source structure and public provenance. Private digests are never supplied to it.",
+  "manifest_digests": []
+}
